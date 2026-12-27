@@ -1,6 +1,7 @@
 import sys
 
-from PyQt5.QtWidgets import QApplication, QMainWindow, QTabWidget
+from PyQt5.QtWidgets import QApplication, QLabel, QMainWindow, QTabWidget
+from PyQt5.QtCore import Qt
 
 from chart_tab import ChartTab
 from input_tab import InputTab
@@ -23,6 +24,9 @@ class MainWindow(QMainWindow):
         self.chart_tab.record_selected.connect(self.setWindowTitle)
         self.tabs.currentChanged.connect(self._tab_changed)
         self.statusBar().showMessage('Данные сохраняются в базу данных harvest.db')
+        self.name_label = QLabel('Разработчик: Севостьянов Роман Русланович')
+        self.name_label.setAlignment(Qt.AlignCenter)
+        self.statusBar().addPermanentWidget(self.name_label)
         self.chart_tab.draw()
 
     def _tab_changed(self, index):
